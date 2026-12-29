@@ -9,14 +9,14 @@
 - **部署**：Docker Compose + Nginx
 
 ## 项目结构
-\`\`\`
+```
 minimall/
 ├── backend/      Spring Boot 后端
 ├── frontend/     Vue3 前端
 ├── sql/          数据库脚本 + 测试数据
 ├── docs/         项目文档
 └── docker-compose.yml
-\`\`\`
+```
 
 ## 功能
 - [ ] 用户注册/登录（JWT）
