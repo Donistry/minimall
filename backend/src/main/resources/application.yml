@@ -1,0 +1,24 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: minimall-backend
+  datasource:
+    url: jdbc:mysql://192.168.155.131:3306/minimall?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=UTF-8&allowPublicKeyRetrieval=true
+    username: dev
+    password: "010130"          # 引号！
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  data:
+    redis:
+      host: 192.168.155.131
+      port: 6379
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+
+# JWT 配置
+jwt:
+  secret: MiniMall-Super-Secret-Key-2026-Donis-Learning-Project
+  expiration: 86400000          # 24 小时（毫秒）
