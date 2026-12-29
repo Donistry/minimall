@@ -1,6 +1,7 @@
 package com.minimall.config;
 
 import com.minimall.util.JwtUtil;
+import io.jsonwebtoken.Claims;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,15 +18,12 @@ public class AuthInterceptor implements HandlerInterceptor {
     public boolean preHandle(HttpServletRequest request,
                              HttpServletResponse response,
                              Object handler) throws Exception {
-
         response.setContentType("application/json;charset=UTF-8");
 
-        // OPTIONS 预检请求放行
         if ("OPTIONS".equalsIgnoreCase(request.getMethod())) {
             return true;
         }
 
-        // 取 Authorization 头
         String auth = request.getHeader("Authorization");
         if (auth == null || !auth.startsWith("Bearer ")) {
             response.setStatus(401);
@@ -40,9 +38,12 @@ public class AuthInterceptor implements HandlerInterceptor {
             return false;
         }
 
-        // 把 userId 放入 request，方便 Controller 使用
+        // 解析 userId 和 role，都放进 request
         Long userId = jwtUtil.parseUserId(token);
+        String role = jwtUtil.parseRole(token);
         request.setAttribute("userId", userId);
+        request.setAttribute("role", role);
+
         return true;
     }
 }

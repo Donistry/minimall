@@ -7,6 +7,10 @@ import { ElMessage } from 'element-plus'
 const router = useRouter()
 const userStore = useUserStore()
 const isLoggedIn = computed(() => userStore.isLoggedIn)
+const isSeller = computed(() => {
+  const role = userStore.userInfo?.role
+  return role === 'SELLER' || role === 'ADMIN'
+})
 
 function logout() {
   userStore.logout()
@@ -24,26 +28,34 @@ function logout() {
 
         <div class="nav-right">
           <router-link to="/cart">
-            <el-badge :value="0" class="nav-item">
-              <el-icon><ShoppingCart /></el-icon> 购物车
-            </el-badge>
+            <el-icon><ShoppingCart /></el-icon> 购物车
           </router-link>
 
           <template v-if="isLoggedIn">
             <router-link to="/orders">
               <el-icon><List /></el-icon> 我的订单
             </router-link>
+
+            <!-- 卖家专属入口 -->
+            <router-link v-if="isSeller" to="/seller">
+              <el-icon><Shop /></el-icon> 商品管理
+            </router-link>
+
             <el-dropdown>
               <span class="nav-item">
                 <el-icon><User /></el-icon> {{ userStore.username }}
+                <el-tag v-if="isSeller" size="small" type="warning" class="role-tag">卖家</el-tag>
               </span>
               <template #dropdown>
                 <el-dropdown-menu>
-                  <el-dropdown-item @click="logout">退出登录</el-dropdown-item>
+                  <el-dropdown-item @click="router.push('/orders')">我的订单</el-dropdown-item>
+                  <el-dropdown-item v-if="isSeller" @click="router.push('/seller')">商品管理</el-dropdown-item>
+                  <el-dropdown-item divided @click="logout">退出登录</el-dropdown-item>
                 </el-dropdown-menu>
               </template>
             </el-dropdown>
           </template>
+
           <template v-else>
             <router-link to="/login">
               <el-icon><User /></el-icon> 登录
@@ -81,8 +93,12 @@ a { text-decoration: none; color: inherit; }
 }
 .logo { font-size: 24px; font-weight: bold; color: #ff5000; }
 .nav-right { display: flex; align-items: center; gap: 20px; }
-.nav-right a, .nav-item { color: #333; font-size: 14px; display: flex; align-items: center; gap: 4px; cursor: pointer; }
+.nav-right a, .nav-item {
+  color: #333; font-size: 14px;
+  display: flex; align-items: center; gap: 4px; cursor: pointer;
+}
 .nav-right a:hover { color: #ff5000; }
+.role-tag { margin-left: 4px; }
 .main { max-width: 1200px; margin: 20px auto; padding: 0 20px; min-height: 70vh; }
 .footer { text-align: center; padding: 20px; color: #999; font-size: 13px; }
 </style>
